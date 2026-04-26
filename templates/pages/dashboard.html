@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Records</h1> 
+<form method="get" style="margin-bottom: 10px;">
+    <input type="text" name="query" value="{{ query }}" placeholder="Search...">
+    <button type="submit" class="btn btn-outline-primary btn-sm">search</button>
+</form>
+<table class="table table-striped table-hover table-border" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Tall</th>
+            <th>Weight</th>
+        </tr>
+    </thead>
+    <a href="{% url 'create' %}" class="btn btn-outline-primary">Create Record</a>
+    <tbody>
+
+        {% if records %}
+            {% for record in records %}
+                <tr>
+                    <td>{{record.category}}</td>
+                    <td>{{record.firstname}}</td>
+                    <td>{{record.lastname}}</td>
+                    <td>{{record.phone}}</td>
+                    <td>{{record.address}}</td>
+                    <td>{{record.tall}}</td>
+                    <td>{{record.weight}}</td>
+                    <td>
+                        <a href="{% url 'view' record.id %}" class="btn btn-outline-primary">view</a>
+                    </td>
+                </tr>
+
+            {% endfor %}         
+        {% else %}
+            <tr>
+                <td colspan="7">No records yet!</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>   
+
+{% endblock content %}

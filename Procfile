@@ -1,0 +1,1 @@
+web: gunicorn CRM_django_project.wsgi 

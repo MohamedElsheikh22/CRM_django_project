@@ -1,0 +1,20 @@
+
+<nav class="navbar navbar-light bg-light px-3">
+    <span class="navbar-brand">CRM</span>
+    {% if user.is_authenticated %}
+        <div>
+            <a href="{% url 'home' %}" class="btn btn-outline-primary btn-sm">Home</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-primary btn-sm">Dashboard</a>
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token%}
+                <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+            </form>
+        </div>
+    {% else %}
+        <div>
+            <a href="{% url 'home' %}" class="btn btn-outline-primary btn-sm">home</a>
+            <a href="{% url 'register' %}" class="btn btn-outline-success btn-sm">Register</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">Login</a>
+        </div>
+    {% endif %}
+</nav>

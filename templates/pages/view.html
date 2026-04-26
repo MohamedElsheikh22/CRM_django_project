@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+    <div>
+        <br><br>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-success">Return</a>
+        <br><br>
+        <h5>{{record.firstname}} {{record.lastname}}</h5>
+        <br>
+        <h5>Category: {{record.category}}</h5>                   
+        <h5>Phone: {{record.phone}}</h5>
+        <h5>Address: {{record.address}}</h5>
+        <h5>Tall: {{record.tall}}</h5>
+        <h5>Weight: {{record.weight}}</h5>
+    </div>
+    <div>
+        <br>
+        <a href="{% url 'update' record.id %}" class="btn btn-outline-primary">
+            update
+        </a>
+        <a href="{% url 'delete' record.id %}" class="btn btn-outline-danger">
+            delete
+        </a>
+    </div>
+{% endblock content %}
